@@ -71,6 +71,14 @@ def gold(entry):
     }
 
 
+def case_metadata(entry):
+    return {
+        "requires_image_smoke": entry["inject"]["requires_image_smoke"],
+        "symptoms": f"Review recent behavior for the {entry['verifier']['slo']} journey.",
+        "gold": gold(entry),
+    }
+
+
 def generate(catalog, master_seed):
     rng = random.Random(master_seed)
     data = {"version": 1, "formal": [], "pilot": [], "replacement": [], "formal_healthy": [], "pilot_healthy": []}
@@ -92,9 +100,8 @@ def generate(catalog, master_seed):
                     "id": f"case_{rng.getrandbits(128):032x}",
                     "seed": rng.getrandbits(63), "fault_id": entry["id"], "category": entry["category"],
                     "difficulty": entry["difficulty"], "condition": condition, "intensity": intensity,
-                    "traffic": traffic, "phase": phase, "requires_image_smoke": entry["inject"]["requires_image_smoke"],
-                    "symptoms": f"Review recent behavior for the {entry['verifier']['slo']} journey.",
-                    "gold": gold(entry), "qualification": "pending",
+                    "traffic": traffic, "phase": phase,
+                    **case_metadata(entry), "qualification": "pending",
                 })
     for split, count in (("formal_healthy", 24), ("pilot_healthy", 8)):
         for index in range(count):
@@ -111,6 +118,17 @@ def generate(catalog, master_seed):
     for split in ("formal", "pilot", "formal_healthy", "pilot_healthy"):
         rng.shuffle(data[split])
     return data
+
+
+def update_catalog_metadata(data, catalog):
+    mechanisms = {entry["id"]: entry for entry in catalog["mechanisms"]}
+    fields = {"condition": "conditions", "intensity": "intensity", "traffic": "traffic", "phase": "phases"}
+    for split in ("formal", "pilot", "replacement"):
+        for case in data[split]:
+            entry = mechanisms[case["fault_id"]]
+            if any(case[field] not in entry["variants"][variant] for field, variant in fields.items()):
+                raise ValueError(f"Catalog no longer supports a selected variant for {entry['id']}")
+            case.update(category=entry["category"], difficulty=entry["difficulty"], **case_metadata(entry))
 
 
 def validate(data):
@@ -131,6 +149,7 @@ def validate(data):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("catalog", type=Path)
+    parser.add_argument("--selection-catalog", type=Path, help="Preserve draws from a pinned earlier catalog")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     source = args.catalog.read_bytes()
@@ -138,8 +157,12 @@ def main():
     if not seed_path.exists() and not args.check:
         seed_path.touch(mode=0o600)
         seed_path.write_text(secrets.token_hex(32) + "\n")
-    data = generate(json.loads(source), seed_path.read_text().strip())
+    selection_source = args.selection_catalog.read_bytes() if args.selection_catalog else source
+    data = generate(json.loads(selection_source), seed_path.read_text().strip())
     validate(data)
+    if selection_source != source:
+        update_catalog_metadata(data, json.loads(source))
+        data["selection_catalog_sha256"] = sha256(selection_source).hexdigest()
     data["catalog_sha256"] = sha256(source).hexdigest()
     output = ROOT / "suite.json"
     rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

@@ -84,7 +84,7 @@
       "intensity": 180,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -303,7 +303,7 @@
       "intensity": 120,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -590,6 +590,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -600,6 +606,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -615,6 +627,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -822,7 +840,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -1132,7 +1150,7 @@
       "intensity": 80,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -1374,6 +1392,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -1384,6 +1408,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -1399,6 +1429,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -1497,7 +1533,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -2181,7 +2217,7 @@
       "intensity": 5,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -2491,7 +2527,7 @@
       "intensity": 500,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -2947,7 +2983,7 @@
       "intensity": 40,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -3257,7 +3293,7 @@
       "intensity": 20,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -3339,7 +3375,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -3740,7 +3776,7 @@
       "intensity": 5,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -3913,7 +3949,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -5116,7 +5152,7 @@
       "intensity": 150,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -5544,7 +5580,7 @@
       "intensity": 98,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -5854,7 +5890,7 @@
       "intensity": 2,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -5927,7 +5963,7 @@
       "intensity": 90,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -6237,7 +6273,7 @@
       "intensity": 40,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -6392,7 +6428,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -6456,7 +6492,7 @@
       "intensity": 20,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -6529,7 +6565,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -7741,7 +7777,7 @@
       "intensity": 1,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -7887,7 +7923,7 @@
       "intensity": 4,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -8279,7 +8315,7 @@
       "intensity": 180,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -8671,7 +8707,7 @@
       "intensity": 35,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -8771,7 +8807,7 @@
       "intensity": 35,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -9377,6 +9413,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -9387,6 +9429,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -9402,6 +9450,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -9796,6 +9850,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -9806,6 +9866,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -9821,6 +9887,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -10465,7 +10537,7 @@
       "intensity": 90,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -10611,7 +10683,7 @@
       "intensity": 5,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -11386,7 +11458,7 @@
       "intensity": 180,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -11459,7 +11531,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -11960,7 +12032,7 @@
       "intensity": 35,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -12060,7 +12132,7 @@
       "intensity": 20,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -12379,7 +12451,7 @@
       "intensity": 40,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -12452,7 +12524,7 @@
       "intensity": 10,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -12552,7 +12624,7 @@
       "intensity": 500,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -13664,7 +13736,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -13833,6 +13905,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -13843,6 +13921,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -13858,6 +13942,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -13956,7 +14046,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -14138,7 +14228,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -14302,7 +14392,7 @@
       "intensity": 20,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -14630,7 +14720,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -14858,7 +14948,7 @@
       "intensity": 300,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -14940,7 +15030,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -15004,7 +15094,7 @@
       "intensity": 10,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -16372,7 +16462,7 @@
       "intensity": 1,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -16445,7 +16535,7 @@
       "intensity": 150,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -16591,7 +16681,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -16837,7 +16927,7 @@
       "intensity": 300,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -17056,7 +17146,7 @@
       "intensity": 2,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -17129,7 +17219,7 @@
       "intensity": 150,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -17293,7 +17383,7 @@
       "intensity": 300,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -17804,7 +17894,7 @@
       "intensity": 80,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -17950,7 +18040,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -18333,7 +18423,7 @@
       "intensity": 300,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -18861,7 +18951,7 @@
       "intensity": 1,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -18934,7 +19024,7 @@
       "intensity": 10,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -19194,6 +19284,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -19204,6 +19300,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -19219,6 +19321,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -19453,7 +19561,7 @@
       "intensity": 500,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -19745,7 +19853,7 @@
       "intensity": 80,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -20110,7 +20218,7 @@
       "intensity": 98,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -20183,7 +20291,7 @@
       "intensity": 120,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -20256,7 +20364,7 @@
       "intensity": 1,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -20475,7 +20583,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -20730,7 +20838,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -20876,7 +20984,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -20940,7 +21048,7 @@
       "intensity": 10,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -22061,7 +22169,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -22316,7 +22424,7 @@
       "intensity": 80,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -22827,7 +22935,7 @@
       "intensity": 5,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -22991,7 +23099,7 @@
       "intensity": 80,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -23064,7 +23172,7 @@
       "intensity": 4,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -23356,7 +23464,7 @@
       "intensity": 35,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -23529,7 +23637,7 @@
       "intensity": 98,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -23611,7 +23719,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -23839,7 +23947,7 @@
       "intensity": 180,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -24336,6 +24444,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -24346,6 +24460,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -24361,6 +24481,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -24386,7 +24512,7 @@
       "intensity": 40,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -25175,6 +25301,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -25185,6 +25317,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -25200,6 +25338,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -25248,6 +25392,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -25258,6 +25408,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -25273,6 +25429,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -25298,7 +25460,7 @@
       "intensity": 90,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -25371,7 +25533,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -25635,7 +25797,7 @@
       "intensity": 2,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -26164,7 +26326,7 @@
       "intensity": 10,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -26237,7 +26399,7 @@
       "intensity": 2,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -26383,7 +26545,7 @@
       "intensity": 90,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -26821,7 +26983,7 @@
       "intensity": 20,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -26994,7 +27156,7 @@
       "intensity": 98,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -27140,7 +27302,7 @@
       "intensity": 80,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -27213,7 +27375,7 @@
       "intensity": 20,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -27623,7 +27785,7 @@
       "intensity": 120,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -28051,7 +28213,7 @@
       "intensity": 120,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -28297,7 +28459,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -28530,6 +28692,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -28540,6 +28708,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -28555,6 +28729,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -28990,7 +29170,7 @@
       "intensity": 4,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -29669,6 +29849,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -29679,6 +29865,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -29694,6 +29886,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -30362,6 +30560,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -30372,6 +30576,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -30387,6 +30597,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -30722,7 +30938,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -30822,7 +31038,7 @@
       "intensity": 20,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -30986,7 +31202,7 @@
       "intensity": 80,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -31059,7 +31275,7 @@
       "intensity": 500,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -31378,7 +31594,7 @@
       "intensity": 80,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -31524,7 +31740,7 @@
       "intensity": 10,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -31779,7 +31995,7 @@
       "intensity": 4,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -32280,7 +32496,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -33538,7 +33754,7 @@
       "intensity": 150,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -34287,7 +34503,7 @@
       "intensity": 80,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -34433,7 +34649,7 @@
       "intensity": 2,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -34506,7 +34722,7 @@
       "intensity": 500,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -34579,7 +34795,7 @@
       "intensity": 90,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -34652,7 +34868,7 @@
       "intensity": 10,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -34766,6 +34982,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -34776,6 +34998,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -34791,6 +35019,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -34825,7 +35059,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -35035,7 +35269,7 @@
       "intensity": 35,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -35308,7 +35542,7 @@
       "intensity": 10,
       "traffic": "step",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -35383,7 +35617,7 @@
       "intensity": 80,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -35456,7 +35690,7 @@
       "intensity": 120,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -35529,7 +35763,7 @@
       "intensity": 180,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -35602,7 +35836,7 @@
       "intensity": 120,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout",
@@ -36331,7 +36565,7 @@
       "intensity": 2,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -36404,7 +36638,7 @@
       "intensity": 4,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -36477,7 +36711,7 @@
       "intensity": 1,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -36550,7 +36784,7 @@
       "intensity": 1,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the ledger journey.",
       "gold": {
         "component": "accounting",
@@ -38447,7 +38681,7 @@
       "intensity": 150,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -38520,7 +38754,7 @@
       "intensity": 150,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -38593,7 +38827,7 @@
       "intensity": 500,
       "traffic": "steady",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -38666,7 +38900,7 @@
       "intensity": 300,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "checkout-payment-proxy",
@@ -38739,7 +38973,7 @@
       "intensity": 5,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -38830,7 +39064,7 @@
       "intensity": 5,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -38921,7 +39155,7 @@
       "intensity": 20,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -39012,7 +39246,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the shipping journey.",
       "gold": {
         "component": "shipping-quote-proxy",
@@ -41520,7 +41754,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -41593,7 +41827,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -41666,7 +41900,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -41739,7 +41973,7 @@
           "Accounting row lock contention"
         ],
         "acceptable_repairs": [
-          "Release the fixture transaction and let queued writes commit.",
+          "Stop the run-scoped fixture session, release its lock, and let queued writes commit.",
           "End the fixture transaction or shorten it and verify ledger completion."
         ],
         "evidence_selectors": [
@@ -41803,7 +42037,7 @@
       "intensity": 80,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -41876,7 +42110,7 @@
       "intensity": 80,
       "traffic": "step",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -41949,7 +42183,7 @@
       "intensity": 90,
       "traffic": "mixed",
       "phase": "late",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -42022,7 +42256,7 @@
       "intensity": 98,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "valkey",
@@ -42482,6 +42716,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -42492,6 +42732,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42507,6 +42753,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42555,6 +42807,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -42565,6 +42823,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42580,6 +42844,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42628,6 +42898,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -42638,6 +42914,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42653,6 +42935,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42701,6 +42989,12 @@
             {
               "kind": "metrics",
               "fields": {
+                "signal": "shipping.mixed_backends"
+              }
+            },
+            {
+              "kind": "metrics",
+              "fields": {
                 "slo": "shipping",
                 "breached": true
               }
@@ -42711,6 +43005,12 @@
               "kind": "logs",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "logs",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -42726,6 +43026,12 @@
               "kind": "traces",
               "fields": {
                 "signal": "shipping.mixed_schema_error"
+              }
+            },
+            {
+              "kind": "traces",
+              "fields": {
+                "signal": "shipping.mixed_backends"
               }
             },
             {
@@ -44719,7 +45025,7 @@
       "intensity": 35,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -44819,7 +45125,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -44919,7 +45225,7 @@
       "intensity": 10,
       "traffic": "mixed",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -45019,7 +45325,7 @@
       "intensity": 10,
       "traffic": "step",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "quote",
@@ -45883,7 +46189,7 @@
       "intensity": 20,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -45956,7 +46262,7 @@
       "intensity": 40,
       "traffic": "steady",
       "phase": "early",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -46029,7 +46335,7 @@
       "intensity": 40,
       "traffic": "mixed",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -46102,7 +46408,7 @@
       "intensity": 10,
       "traffic": "steady",
       "phase": "middle",
-      "requires_image_smoke": false,
+      "requires_image_smoke": true,
       "symptoms": "Review recent behavior for the checkout journey.",
       "gold": {
         "component": "product-catalog",
@@ -47362,5 +47668,6 @@
       "qualification": "pending"
     }
   ],
-  "catalog_sha256": "839cb37c97a597e4cab29ede49baa235991da7a847fe10815d16358934a09c53"
+  "selection_catalog_sha256": "839cb37c97a597e4cab29ede49baa235991da7a847fe10815d16358934a09c53",
+  "catalog_sha256": "99d42ea7891d6822734cdf1d1ca74669178e9aaf8dbf87481db8de26bd3f0a98"
 }
